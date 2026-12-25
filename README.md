@@ -1,12 +1,10 @@
-# Document AI engineering
+# Enterprise AI Labs
 
-**Dan Chugani · Northmind Labs**
+Independent Python experiments using fictional planetarium notices. All examples and test data are synthetic. No client data, production integrations or model credentials are required.
 
-Two independent Python projects explore the reliability and cost of processing procurement documents. Each branch includes a runnable example, synthetic data and regression tests. Neither requires an API key.
+| Experiment | Engineering question |
+|---|---|
+| [Evidence validation](https://github.com/DanChugani/enterprise-ai-labs/tree/deadline-validation) | Can an exact quotation support an outdated registration deadline? |
+| [OCR token budget](https://github.com/DanChugani/enterprise-ai-labs/tree/ocr-token-budget) | How does spacing affect token usage when the facts stay the same? |
 
-| Project | Engineering question | What to try |
-|---|---|---|
-| [Tender deadline validation](https://github.com/DanChugani/enterprise-ai-labs/tree/deadline-validation) | Can a genuine quotation support an obsolete deadline? | Reverse the order of a notice and its amendment. The revised date still wins. |
-| [OCR token cost benchmark](https://github.com/DanChugani/enterprise-ai-labs/tree/ocr-token-budget) | How much does text layout affect input costs? | Change the tokenizer or price and compare three renderings of the same notice. |
-
-The examples use synthetic inputs. The results describe these fixtures only.
+Each branch includes a reproducible example, tests and limitations. Results apply only to the included fixtures.
