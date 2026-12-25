@@ -1,41 +1,21 @@
-# Tender deadline validation
+# Evidence validation
 
-**Dan Chugani · Northmind Labs** | Python 3.11+ · Synthetic data · No API keys
+Independent Python experiments using fictional planetarium notices. All examples and test data are synthetic. No client data, production integrations or model credentials are required.
 
-A tender closes on January 12. An amendment moves the deadline to January 19. An AI assistant returns the original date with a perfectly accurate quotation. Should that date enter the bid calendar? This standalone Python demo checks the proposed date and source quote before a reviewer acts.
+Registration for a fictional stargazing night closes on June 12. A revision extends it to June 19. Both dates appear in the notice. Which proposed answer should a reviewer accept?
 
-## Run the demo and tests
-
-```bash
-git clone --single-branch --branch deadline-validation https://github.com/DanChugani/enterprise-ai-labs.git deadline-validation
-cd deadline-validation
+```sh
 python3 evidence.py
 python3 -m unittest -v
 ```
 
-## Decision flow
+The demo checks simulated model responses using Python 3.11+ and the standard library.
 
-[Review logic](evidence.py) · [Regression tests](test_labs.py)
+| Quoted line | Verdict |
+|---|---|
+| Registration closes 2032-06-12. | REVIEW_EVIDENCE |
+| Revised cutoff 2032-06-19. | SUPPORTED |
 
-```mermaid
-flowchart TD
-    A[Notice and amendments] --> B[Parse dated clauses]
-    B --> C[Resolve revisions]
-    C --> D{One controlling date?}
-    D -->|No| E[Human review]
-    D -->|Yes| F{Candidate and quote match?}
-    F -->|No| E
-    F -->|Yes| G[Supported draft]
-```
+The validator matches both the ISO date and the full active line. Revisions take precedence in either order. Multiple distinct revisions trigger review. Seven tests cover missing, conflicting, malformed and unsupported dates.
 
-| Proposed date | Verbatim evidence | Result |
-|---|---|---|
-| 2027-01-12 | Bids close 2027-01-12. | REVIEW_EVIDENCE |
-| 2027-01-19 | Revised closing date 2027-01-19. | SUPPORTED |
-
-The validator compares a simulated model response against the active clause. Reordering the document leaves the result unchanged. Two distinct revised dates trigger review even if one matches the proposed answer.
-
-**Boundary.** The example recognizes two English clause formats, one per line, with ISO dates. Other wording can go undetected. A real pilot would require document version tracking, page anchors, coverage checks and a reviewer before calendar updates. No external writes occur here.
-
-
-[All document AI demos](https://github.com/DanChugani/enterprise-ai-labs/tree/main)
+Only two line formats are recognized. Other wording may be missed. This tests validation logic, not model accuracy.

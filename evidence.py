@@ -2,7 +2,7 @@
 import re
 from datetime import date
 
-CLAUSE = re.compile(r"(Bids close|Revised closing date) (\d{4}-\d{2}-\d{2})\.")
+CLAUSE = re.compile(r"(Registration closes|Revised cutoff) (\d{4}-\d{2}-\d{2})\.")
 
 def review(source: str, candidate: str | None, quote: str | None) -> str:
     """One clause per line. Revisions supersede originals. Conflicts go to review."""
@@ -10,7 +10,7 @@ def review(source: str, candidate: str | None, quote: str | None) -> str:
     for line in source.splitlines():
         match = CLAUSE.fullmatch(line)
         if not match:
-            if line.startswith(("Bids close", "Revised closing date")):
+            if line.startswith(("Registration closes", "Revised cutoff")):
                 return "REVIEW_FORMAT"
             continue
         kind, value = match.groups()
@@ -18,7 +18,7 @@ def review(source: str, candidate: str | None, quote: str | None) -> str:
             date.fromisoformat(value)
         except ValueError:
             return "REVIEW_DATE"
-        bucket = original if kind == "Bids close" else revised
+        bucket = original if kind == "Registration closes" else revised
         bucket.add((value, line))
     active = revised or original
     if not active:
@@ -29,8 +29,8 @@ def review(source: str, candidate: str | None, quote: str | None) -> str:
 
 
 if __name__ == "__main__":
-    original = "Bids close 2027-01-12."
-    revision = "Revised closing date 2027-01-19."
+    original = "Registration closes 2032-06-12."
+    revision = "Revised cutoff 2032-06-19."
     notice = original + "\n" + revision
-    for value, evidence in [("2027-01-12", original), ("2027-01-19", revision)]:
+    for value, evidence in [("2032-06-12", original), ("2032-06-19", revision)]:
         print(value, review(notice, value, evidence))
