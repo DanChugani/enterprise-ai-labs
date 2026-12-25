@@ -10,4 +10,4 @@ class TokenTests(unittest.TestCase):
         self.assertEqual(set(measure("A").values()), {1})
 
     def test_token_regression(self):
-        self.assertEqual(measure(NOTICE), {"clean": 19, "line_breaks": 23, "spaced": 71})
+        self.assertEqual(measure(NOTICE), {"clean": 18, "line_breaks": 22, "spaced": 62})

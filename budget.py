@@ -2,7 +2,7 @@
 import argparse
 import tiktoken
 
-NOTICE = "Bids close 12 January 2027. Award expected 25 January 2027."
+NOTICE = "Doors open 12 June 2032. Show starts 15 June 2032."
 
 def measure(text: str, encoding: str = "o200k_base") -> dict[str, int]:
     tokenizer = tiktoken.get_encoding(encoding)
